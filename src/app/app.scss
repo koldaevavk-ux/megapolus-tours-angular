@@ -1,0 +1,140 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// Navigation Rail - Material Design 3
+.navigation-rail {
+  width: 80px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mat-sys-surface-container);
+  border-right: 1px solid var(--mat-sys-outline-variant);
+  padding: 8px 0;
+  z-index: 100;
+}
+
+.nav-rail-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px;
+  margin-bottom: 8px;
+
+  .logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+}
+
+.nav-rail-items {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 8px;
+}
+
+.nav-rail-item {
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 16px !important;
+  transition: all 0.2s ease;
+
+  mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  &.active {
+    background-color: var(--mat-sys-secondary-container) !important;
+    color: var(--mat-sys-on-secondary-container) !important;
+  }
+
+  &:hover:not(.active) {
+    background-color: var(--mat-sys-surface-container-highest);
+  }
+}
+
+.nav-rail-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+
+  button,
+  a {
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 16px !important;
+  }
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+// Main Content Area
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  background-color: var(--mat-sys-surface);
+  padding: 24px;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+// User Menu
+.user-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+
+  .user-avatar-large {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .user-email {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+  }
+}
+
+// Mobile Responsiveness
+@media (max-width: 768px) {
+  .navigation-rail {
+    width: 64px;
+
+    .nav-rail-item,
+    .nav-rail-footer button,
+    .nav-rail-footer a {
+      width: 48px !important;
+      height: 48px !important;
+    }
+  }
+}

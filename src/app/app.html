@@ -1,0 +1,99 @@
+@if (authService.isAuthenticated()) {
+  <!-- Main Layout with Navigation Rail -->
+  <div class="app-container">
+    <!-- Navigation Rail -->
+    <nav class="navigation-rail mat-elevation-z2">
+      <!-- Logo -->
+      <div class="nav-rail-header">
+        <img src="/logo_mt.png" alt="Megapolus Tours" class="logo" />
+      </div>
+
+      <!-- Navigation Items -->
+      <div class="nav-rail-items">
+        @for (item of navItems; track item.path) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            mat-icon-button
+            class="nav-rail-item"
+            [matTooltip]="item.label"
+            matTooltipPosition="right"
+          >
+            <mat-icon [matBadge]="item.badge ? item.badge() : null" matBadgeColor="warn">{{
+              item.icon
+            }}</mat-icon>
+          </a>
+        }
+      </div>
+
+      <!-- Bottom Actions -->
+      <div class="nav-rail-footer">
+        <!-- Theme Toggle -->
+        <button
+          mat-icon-button
+          (click)="themeService.toggleTheme()"
+          matTooltip="Переключить тему"
+          matTooltipPosition="right"
+        >
+          <mat-icon>{{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
+
+        <!-- Notifications -->
+        <a
+          routerLink="/notifications"
+          mat-icon-button
+          matTooltip="Уведомления"
+          matTooltipPosition="right"
+        >
+          <mat-icon [matBadge]="dataService.unreadNotifications()" matBadgeColor="warn"
+            >notifications</mat-icon
+          >
+        </a>
+
+        <!-- User Menu -->
+        <button
+          mat-icon-button
+          [matMenuTriggerFor]="userMenu"
+          matTooltip="Меню пользователя"
+          matTooltipPosition="right"
+        >
+          <img
+            [src]="dataService.currentUser().avatar"
+            alt="Avatar"
+            class="user-avatar"
+          />
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+
+  <!-- User Menu -->
+  <mat-menu #userMenu="matMenu">
+    <div class="user-menu-header">
+      <img [src]="dataService.currentUser().avatar" alt="Avatar" class="user-avatar-large" />
+      <div class="user-info">
+        <div class="user-name">
+          {{ dataService.currentUser().firstName }} {{ dataService.currentUser().lastName }}
+        </div>
+        <div class="user-email">{{ dataService.currentUser().email }}</div>
+      </div>
+    </div>
+    <mat-divider></mat-divider>
+    <button mat-menu-item routerLink="/profile">
+      <mat-icon>person</mat-icon>
+      <span>Профиль</span>
+    </button>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Выход</span>
+    </button>
+  </mat-menu>
+} @else {
+  <!-- Auth Pages (Login, Register, etc.) -->
+  <router-outlet />
+}

@@ -1,0 +1,66 @@
+// Custom Material Design 3 Theme for Megapolus Tours
+@use '@angular/material' as mat;
+
+// Include core Material styles
+@include mat.core();
+
+// Define M3 theme with custom colors
+$megapolus-light-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$cyan-palette,
+    tertiary: mat.$yellow-palette,
+  ),
+  typography: (
+    brand-family: 'Roboto, sans-serif',
+    plain-family: 'Roboto, sans-serif',
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+$megapolus-dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$cyan-palette,
+    tertiary: mat.$yellow-palette,
+  ),
+  typography: (
+    brand-family: 'Roboto, sans-serif',
+    plain-family: 'Roboto, sans-serif',
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+// Apply light theme by default
+html {
+  @include mat.all-component-themes($megapolus-light-theme);
+}
+
+// Apply dark theme
+html.dark-theme {
+  @include mat.all-component-themes($megapolus-dark-theme);
+}
+
+// Global styles
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+// Brand colors
+:root {
+  --brand-primary: #00a99d;
+  --brand-secondary: #fdb913;
+  --brand-primary-dark: #00675b;
+  --brand-secondary-dark: #c4a200;
+}
+
+// Smooth theme transitions
+* {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
