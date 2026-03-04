@@ -13,29 +13,30 @@ export interface User {
 
 // Tour Model
 export interface Tour {
-  id: number;
+  id: string;
   destination: string;
   hotel: string;
   startDate: string;
   endDate: string;
   nights: number;
-  guests: number;
+  travelers: number;
   price: number;
   paid: number;
+  remaining: number;
   status: TourStatus;
   bookingNumber: string;
-  image: string;
+  imageUrl: string;
   description: string;
   room: string;
-  meals: string;
-  transfer: string;
+  meal: string;
+  transfer: boolean;
 }
 
 export type TourStatus =
   | 'booked'
   | 'awaiting_payment'
   | 'paid'
-  | 'in_progress'
+  | 'travelling'
   | 'completed'
   | 'cancelled';
 
@@ -47,8 +48,8 @@ export interface TourStatusConfig {
 
 // Document Model
 export interface Document {
-  id: number;
-  tourId: number;
+  id: string;
+  relatedTourId?: string;
   type: DocumentType;
   name: string;
   date: string;

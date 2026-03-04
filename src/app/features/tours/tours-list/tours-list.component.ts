@@ -32,7 +32,7 @@ import { DataService } from '../../../core/services/data.service';
             @for (tour of dataService.tours(); track tour.id) {
               <mat-card class="tour-card-full filled-card" [routerLink]="['/tours', tour.id]">
                 <div class="tour-card-content">
-                  <img [src]="tour.image" [alt]="tour.destination" class="tour-image" />
+                  <img [src]="tour.imageUrl" [alt]="tour.destination" class="tour-image" />
                   <div class="tour-details">
                     <div class="tour-header">
                       <div>
@@ -67,7 +67,7 @@ import { DataService } from '../../../core/services/data.service';
                         <mat-icon>people</mat-icon>
                         <div>
                           <span class="label">Туристов</span>
-                          <span class="value">{{ tour.guests }} чел.</span>
+                          <span class="value">{{ tour.travelers }} чел.</span>
                         </div>
                       </div>
 
@@ -75,7 +75,7 @@ import { DataService } from '../../../core/services/data.service';
                         <mat-icon>restaurant</mat-icon>
                         <div>
                           <span class="label">Питание</span>
-                          <span class="value">{{ tour.meals }}</span>
+                          <span class="value">{{ getMealType(tour.meal) }}</span>
                         </div>
                       </div>
                     </div>
@@ -114,7 +114,7 @@ import { DataService } from '../../../core/services/data.service';
             @for (tour of dataService.activeTours(); track tour.id) {
               <mat-card class="tour-card-full filled-card" [routerLink]="['/tours', tour.id]">
                 <div class="tour-card-content">
-                  <img [src]="tour.image" [alt]="tour.destination" />
+                  <img [src]="tour.imageUrl" [alt]="tour.destination" />
                   <div class="tour-details">
                     <h2>{{ tour.destination }}</h2>
                     <p>{{ tour.hotel }}</p>
@@ -324,4 +324,14 @@ import { DataService } from '../../../core/services/data.service';
 })
 export class ToursListComponent {
   dataService = inject(DataService);
+
+  getMealType(meal: string): string {
+    const mealTypes: Record<string, string> = {
+      BB: 'Только завтрак',
+      HB: 'Полупансион',
+      FB: 'Полный пансион',
+      AI: 'Всё включено',
+    };
+    return mealTypes[meal] || meal;
+  }
 }

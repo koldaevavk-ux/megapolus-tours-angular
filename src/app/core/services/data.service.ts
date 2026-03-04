@@ -32,89 +32,96 @@ export class DataService {
   // Mock Tours Data
   private toursSignal = signal<Tour[]>([
     {
-      id: 1,
+      id: '1',
       destination: 'Дубай, ОАЭ',
       hotel: 'Atlantis The Palm 5*',
       startDate: '2026-02-15',
       endDate: '2026-02-22',
       nights: 7,
-      guests: 2,
+      travelers: 2,
       price: 185000,
       paid: 185000,
+      remaining: 0,
       status: 'paid',
       bookingNumber: 'MT-2026-0001',
-      image:
+      imageUrl:
         'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&h=600&fit=crop',
       description:
-        'Роскошный отдых в знаменитом отеле на пальмовом острове',
+        'Роскошный отдых в знаменитом отеле Atlantis The Palm на искусственном острове Пальма Джумейра. Отель предлагает невероятные виды на Персидский залив, собственный аквапарк Aquaventure, дельфинарий и роскошные рестораны.',
       room: 'Deluxe Room with Ocean View',
-      meals: 'Завтраки (BB)',
-      transfer: 'Включен',
+      meal: 'BB',
+      transfer: true,
     },
     {
-      id: 2,
+      id: '2',
       destination: 'Мальдивы',
       hotel: 'Anantara Veli Maldives Resort 5*',
       startDate: '2026-03-10',
       endDate: '2026-03-20',
       nights: 10,
-      guests: 2,
+      travelers: 2,
       price: 425000,
       paid: 212500,
-      status: 'booked',
+      remaining: 212500,
+      status: 'awaiting_payment',
       bookingNumber: 'MT-2026-0002',
-      image:
+      imageUrl:
         'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&h=600&fit=crop',
-      description: 'Романтический отдых в уединенных бунгало над водой',
+      description:
+        'Романтический отдых в уединенных бунгало над водой на Мальдивах. Прозрачная вода, белоснежные пляжи и незабываемые закаты. Идеально для медового месяца или романтического путешествия.',
       room: 'Over Water Bungalow',
-      meals: 'Полупансион (HB)',
-      transfer: 'Включен (гидросамолет)',
+      meal: 'HB',
+      transfer: true,
     },
     {
-      id: 3,
+      id: '3',
       destination: 'Бали, Индонезия',
       hotel: 'Mulia Resort Nusa Dua 5*',
       startDate: '2025-11-20',
       endDate: '2025-11-30',
       nights: 10,
-      guests: 2,
+      travelers: 2,
       price: 215000,
       paid: 215000,
+      remaining: 0,
       status: 'completed',
       bookingNumber: 'MT-2025-0156',
-      image:
+      imageUrl:
         'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&h=600&fit=crop',
-      description: 'Незабываемое путешествие на остров богов',
+      description:
+        'Незабываемое путешествие на остров богов Бали. Сочетание роскошного пляжного отдыха, древних храмов, рисовых террас и балийской культуры. Отель расположен в престижном районе Нуса-Дуа.',
       room: 'Premier Ocean View',
-      meals: 'Завтраки (BB)',
-      transfer: 'Включен',
+      meal: 'BB',
+      transfer: true,
     },
     {
-      id: 4,
+      id: '4',
       destination: 'Сочи, Россия',
       hotel: 'Radisson Rosa Khutor 5*',
       startDate: '2026-01-05',
       endDate: '2026-01-12',
       nights: 7,
-      guests: 2,
+      travelers: 2,
       price: 98000,
       paid: 98000,
-      status: 'in_progress',
+      remaining: 0,
+      status: 'travelling',
       bookingNumber: 'MT-2026-0003',
-      image:
+      imageUrl:
         'https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=800&h=600&fit=crop',
-      description: 'Горнолыжный курорт мирового уровня',
+      description:
+        'Горнолыжный курорт мирового уровня Роза Хутор. Современная инфраструктура, качественные трассы для всех уровней подготовки, живописные горные пейзажи Красной Поляны.',
       room: 'Superior Room Mountain View',
-      meals: 'Завтраки (BB)',
-      transfer: 'Включен',
+      meal: 'BB',
+      transfer: true,
     },
   ]);
 
   // Mock Documents Data
   private documentsSignal = signal<Document[]>([
     {
-      id: 1,
-      tourId: 1,
+      id: 'doc-1',
+      relatedTourId: '1',
       type: 'contract',
       name: 'Договор на туристическое обслуживание',
       date: '2026-01-15',
@@ -122,8 +129,8 @@ export class DataService {
       url: '#',
     },
     {
-      id: 2,
-      tourId: 1,
+      id: 'doc-2',
+      relatedTourId: '1',
       type: 'voucher',
       name: 'Туристический ваучер',
       date: '2026-02-01',
@@ -131,8 +138,8 @@ export class DataService {
       url: '#',
     },
     {
-      id: 3,
-      tourId: 1,
+      id: 'doc-3',
+      relatedTourId: '1',
       type: 'insurance',
       name: 'Страховой полис',
       date: '2026-02-01',
@@ -140,8 +147,8 @@ export class DataService {
       url: '#',
     },
     {
-      id: 4,
-      tourId: 1,
+      id: 'doc-4',
+      relatedTourId: '1',
       type: 'memo',
       name: 'Памятка туриста - ОАЭ',
       date: '2026-02-01',
@@ -149,8 +156,8 @@ export class DataService {
       url: '#',
     },
     {
-      id: 5,
-      tourId: 2,
+      id: 'doc-5',
+      relatedTourId: '2',
       type: 'contract',
       name: 'Договор на туристическое обслуживание',
       date: '2026-01-20',
@@ -158,8 +165,8 @@ export class DataService {
       url: '#',
     },
     {
-      id: 6,
-      tourId: 4,
+      id: 'doc-6',
+      relatedTourId: '4',
       type: 'contract',
       name: 'Договор на туристическое обслуживание',
       date: '2025-12-15',
@@ -167,8 +174,8 @@ export class DataService {
       url: '#',
     },
     {
-      id: 7,
-      tourId: 4,
+      id: 'doc-7',
+      relatedTourId: '4',
       type: 'voucher',
       name: 'Туристический ваучер',
       date: '2025-12-28',
@@ -182,7 +189,7 @@ export class DataService {
     {
       id: 1,
       from: 'manager',
-      fromName: 'Елена Смирнова',
+      fromName: 'Анна Иванова',
       text: 'Добрый день, Андрей! Ваш тур в Дубай подтвержден. Все документы готовы к скачиванию.',
       timestamp: '2026-01-28T10:30:00',
       read: true,
@@ -198,7 +205,7 @@ export class DataService {
     {
       id: 3,
       from: 'manager',
-      fromName: 'Елена Смирнова',
+      fromName: 'Анна Иванова',
       text: 'Да, конечно! Водитель будет ждать вас с табличкой "Megapolus Tours" в зоне прилета. Номер телефона водителя будет в ваучере.',
       timestamp: '2026-01-28T11:20:00',
       read: true,
@@ -214,7 +221,7 @@ export class DataService {
     {
       id: 5,
       from: 'manager',
-      fromName: 'Елена Смирнова',
+      fromName: 'Анна Иванова',
       text: 'По Мальдивам оставшуюся сумму необходимо внести до 24 февраля. Я отправлю вам напоминание за неделю. Оплатить можно в личном кабинете или по реквизитам из договора.',
       timestamp: '2026-01-28T14:45:00',
       read: true,
@@ -222,7 +229,7 @@ export class DataService {
     {
       id: 6,
       from: 'manager',
-      fromName: 'Елена Смирнова',
+      fromName: 'Анна Иванова',
       text: 'Кстати, для Мальдив рекомендую оформить дополнительную страховку для водных видов спорта, если планируете дайвинг или серфинг.',
       timestamp: '2026-01-28T14:46:00',
       read: false,
@@ -280,7 +287,7 @@ export class DataService {
       icon: 'schedule',
     },
     paid: { label: 'Оплачен', color: 'accent', icon: 'check_circle' },
-    in_progress: {
+    travelling: {
       label: 'В путешествии',
       color: 'primary',
       icon: 'flight_takeoff',
@@ -291,24 +298,36 @@ export class DataService {
 
   // Document type configurations
   readonly documentTypeConfig: Record<DocumentType, DocumentTypeConfig> = {
-    contract: { label: 'Договор', icon: 'gavel', color: 'primary' },
-    voucher: { label: 'Ваучер', icon: 'confirmation_number', color: 'accent' },
-    insurance: { label: 'Страховка', icon: 'shield', color: 'primary' },
-    memo: { label: 'Памятка', icon: 'menu_book', color: 'warn' },
+    contract: { label: 'Договор', icon: 'description', color: 'primary' },
+    voucher: {
+      label: 'Ваучер',
+      icon: 'confirmation_number',
+      color: 'accent',
+    },
+    insurance: {
+      label: 'Страховка',
+      icon: 'health_and_safety',
+      color: 'primary',
+    },
+    memo: { label: 'Памятка', icon: 'article', color: 'warn' },
     ticket: { label: 'Билет', icon: 'airplane_ticket', color: 'primary' },
   };
 
-  // Public computed signals
+  // Public signals
   currentUser = this.currentUserSignal.asReadonly();
   tours = this.toursSignal.asReadonly();
   documents = this.documentsSignal.asReadonly();
   messages = this.messagesSignal.asReadonly();
   notifications = this.notificationsSignal.asReadonly();
 
-  // Computed signals
+  // Computed values
   activeTours = computed(() =>
     this.tours().filter(
-      (t) => t.status === 'booked' || t.status === 'paid' || t.status === 'in_progress'
+      (t) =>
+        t.status === 'booked' ||
+        t.status === 'awaiting_payment' ||
+        t.status === 'paid' ||
+        t.status === 'travelling'
     )
   );
 
@@ -320,44 +339,41 @@ export class DataService {
     () => this.notifications().filter((n) => !n.read).length
   );
 
-  totalCountries = computed(
-    () => new Set(this.tours().map((t) => t.destination)).size
-  );
-
   // Methods
-  getTourById(id: number): Tour | undefined {
-    return this.tours().find((t) => t.id === id);
-  }
-
-  getDocumentsByTourId(tourId: number): Document[] {
-    return this.documents().filter((d) => d.tourId === tourId);
-  }
-
-  markNotificationAsRead(id: number): void {
-    this.notificationsSignal.update((notifications) =>
-      notifications.map((n) => (n.id === id ? { ...n, read: true } : n))
+  markMessageAsRead(messageId: number): void {
+    this.messagesSignal.update((messages) =>
+      messages.map((m) => (m.id === messageId ? { ...m, read: true } : m))
     );
   }
 
-  markMessageAsRead(id: number): void {
-    this.messagesSignal.update((messages) =>
-      messages.map((m) => (m.id === id ? { ...m, read: true } : m))
+  markNotificationAsRead(notificationId: number): void {
+    this.notificationsSignal.update((notifications) =>
+      notifications.map((n) =>
+        n.id === notificationId ? { ...n, read: true } : n
+      )
+    );
+  }
+
+  markAllNotificationsAsRead(): void {
+    this.notificationsSignal.update((notifications) =>
+      notifications.map((n) => ({ ...n, read: true }))
     );
   }
 
   sendMessage(text: string): void {
     const newMessage: Message = {
-      id: this.messages().length + 1,
+      id: this.messagesSignal().length + 1,
       from: 'client',
-      fromName: `${this.currentUser().firstName} ${this.currentUser().lastName}`,
+      fromName: this.currentUser().firstName + ' ' + this.currentUser().lastName,
       text,
       timestamp: new Date().toISOString(),
       read: true,
     };
+
     this.messagesSignal.update((messages) => [...messages, newMessage]);
   }
 
-  updateUser(user: Partial<User>): void {
-    this.currentUserSignal.update((current) => ({ ...current, ...user }));
+  updateUserProfile(updates: Partial<User>): void {
+    this.currentUserSignal.update((user) => ({ ...user, ...updates }));
   }
 }

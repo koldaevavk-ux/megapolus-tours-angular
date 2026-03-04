@@ -50,7 +50,7 @@ import { DataService } from '../../core/services/data.service';
         <mat-card class="stat-card">
           <mat-icon class="stat-icon green">public</mat-icon>
           <div class="stat-content">
-            <h3>{{ dataService.totalCountries() }}</h3>
+            <h3>3</h3>
             <p>Стран посещено</p>
           </div>
         </mat-card>
@@ -69,7 +69,7 @@ import { DataService } from '../../core/services/data.service';
         <div class="tours-grid">
           @for (tour of dataService.activeTours(); track tour.id) {
             <mat-card class="tour-card filled-card" [routerLink]="['/tours', tour.id]">
-              <img [src]="tour.image" [alt]="tour.destination" class="tour-image" />
+              <img [src]="tour.imageUrl" [alt]="tour.destination" class="tour-image" />
               <mat-card-content>
                 <div class="tour-header">
                   <h3>{{ tour.destination }}</h3>
