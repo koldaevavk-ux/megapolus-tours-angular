@@ -40,9 +40,66 @@ html {
   @include mat.all-component-themes($megapolus-light-theme);
 }
 
-// Apply dark theme
+// Apply dark theme with custom overrides
 html.dark-theme {
   @include mat.all-component-themes($megapolus-dark-theme);
+  
+  // Custom dark theme colors for better contrast
+  --mat-app-background-color: #1e1e1e;
+  --mat-app-surface: #2a2a2a;
+  --mat-app-surface-variant: #3a3a3a;
+  --mat-app-on-surface: #e8e8e8;
+  --mat-app-on-surface-variant: #c4c4c4;
+  --mat-app-primary: #4dd0e1;
+  --mat-app-primary-container: #2a5a5f;
+  --mat-app-on-primary-container: #b2ebf2;
+  
+  // Card colors - lighter than default
+  --mat-card-elevated-container-color: #2d2d2d;
+  --mat-card-filled-container-color: #353535;
+  --mat-card-outlined-container-color: #2d2d2d;
+  
+  // Text colors for better readability
+  --mat-sys-on-surface-variant: #c4c4c4;
+  
+  // Fix filled cards (tour cards) - make them lighter
+  .filled-card {
+    background-color: #353535 !important;
+    
+    h3, h2, p, span {
+      color: #e8e8e8 !important;
+    }
+    
+    .hotel, .tour-info span {
+      color: #c4c4c4 !important;
+    }
+  }
+  
+  // Fix stat cards
+  .stat-card {
+    background-color: #2d2d2d !important;
+    
+    h3 {
+      color: #ffffff !important;
+    }
+    
+    p {
+      color: #c4c4c4 !important;
+    }
+  }
+  
+  // Notification cards
+  .notification-card {
+    background-color: #2d2d2d !important;
+    
+    h4, p {
+      color: #e8e8e8 !important;
+    }
+    
+    .time {
+      color: #999999 !important;
+    }
+  }
 }
 
 // Global styles
@@ -63,4 +120,119 @@ html, body {
 // Smooth theme transitions
 * {
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Dark theme general improvements
+html.dark-theme {
+  // All mat-cards should have better background
+  mat-card {
+    background-color: #2d2d2d !important;
+    color: #e8e8e8;
+  }
+  
+  // All headings should be white
+  h1, h2, h3, h4, h5, h6 {
+    color: #ffffff !important;
+  }
+  
+  // Paragraphs and spans
+  p, span, label {
+    color: #c4c4c4;
+  }
+  
+  // Form fields
+  .mat-mdc-form-field {
+    --mdc-outlined-text-field-label-text-color: #c4c4c4;
+    --mdc-outlined-text-field-input-text-color: #e8e8e8;
+  }
+  
+  // Buttons should have proper contrast
+  .mat-mdc-raised-button {
+    color: #ffffff !important;
+  }
+  
+  // Links and primary text
+  a {
+    color: #4dd0e1 !important;
+  }
+  
+  // Tour card specific fixes
+  .tour-card, .tour-card-full {
+    .tour-header h2, .tour-header h3 {
+      color: #ffffff !important;
+    }
+    
+    .hotel, .booking-number {
+      color: #b0b0b0 !important;
+    }
+    
+    .label {
+      color: #999999 !important;
+    }
+    
+    .value {
+      color: #e8e8e8 !important;
+    }
+    
+    .price {
+      color: #4dd0e1 !important;
+    }
+  }
+  
+  // Document cards
+  .document-card {
+    mat-card-title {
+      color: #ffffff !important;
+    }
+    
+    mat-card-subtitle {
+      color: #b0b0b0 !important;
+    }
+  }
+  
+  // Notification improvements
+  .notification-card {
+    h3, h4 {
+      color: #ffffff !important;
+    }
+    
+    p {
+      color: #c4c4c4 !important;
+    }
+  }
+  
+  // Messages/Chat
+  .message {
+    &.my-message {
+      background: #2a5a5f !important;
+      color: #ffffff !important;
+    }
+    
+    &.manager-message {
+      background: #3a3a3a !important;
+      color: #e8e8e8 !important;
+    }
+  }
+  
+  // Profile page
+  .info-content {
+    .label {
+      color: #999999 !important;
+    }
+    
+    .value {
+      color: #e8e8e8 !important;
+    }
+  }
+  
+  // Tour detail page
+  .info-row {
+    .label {
+      color: #999999 !important;
+    }
+    
+    .value {
+      color: #e8e8e8 !important;
+    }
+  }
 }
